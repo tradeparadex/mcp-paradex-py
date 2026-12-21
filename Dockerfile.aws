@@ -15,11 +15,10 @@ ENV UV_LINK_MODE=copy
 # Add the project source code
 ADD . /app
 
-# Create virtual environment and install the project with its dependencies
+# Install what uv.lock pins: unlocked, a rebuild pulls in breaking releases.
+# --python overrides .python-version, which is 3.10 for development.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv --python 3.12 && \
-    . .venv/bin/activate && \
-    uv pip install -e .
+    uv sync --locked --python 3.12
 
 FROM python:3.12-slim-bookworm
 
